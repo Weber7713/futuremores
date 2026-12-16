@@ -1,0 +1,8 @@
+{
+  "name": "Futuremore 命理占卜整合系統",
+  "description": "整合八字命理、紫微斗數、周易三體合一解卦、全景心理診斷、西洋占星與線上求籤的靜態網頁系統。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

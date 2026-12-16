@@ -1,0 +1,16 @@
+{
+  "name": "futuremore",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check shared/ai-divination.js",
+    "lint": "node --check server.js && node --check shared/ai-divination.js && node --check Z8/bazi_app/js/ui.js && node --check ZiWeiDouShu/ziwei_app/js/app.js && node --check psychoanalysis/js/app.js && node --check qiuqian/js/app.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "express": "^5.3.0"
+  }
+}

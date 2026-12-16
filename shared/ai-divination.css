@@ -1,0 +1,302 @@
+/* 共用 AI 客觀雙面占卜判讀模組樣式 */
+.ai-judge-card {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-radius: 8px;
+  border: 1px solid #d5c8b0;
+  border-left: 5px solid #8c2a2a;
+  background: #fffcf6;
+  color: #2b2b2b;
+  line-height: 1.7;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  text-align: left;
+}
+.ai-judge-card.theme-dark {
+  background: #172030;
+  border-color: #3b4b63;
+  border-left-color: #a855f7;
+  color: #f1f5f9;
+}
+.ai-judge-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(140, 42, 42, 0.2);
+}
+.ai-judge-card.theme-dark .ai-judge-head {
+  border-bottom-color: rgba(168, 85, 247, 0.25);
+}
+.ai-judge-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #8c2a2a;
+}
+.ai-judge-card.theme-dark .ai-judge-title {
+  color: #e9d5ff;
+}
+.ai-judge-sub {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: #666;
+}
+.ai-judge-card.theme-dark .ai-judge-sub {
+  color: #94a3b8;
+}
+.ai-judge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+.ai-judge-input {
+  flex: 1 1 240px;
+  padding: 9px 12px;
+  border: 1px solid #d2c5ae;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-family: inherit;
+  background: #fff;
+  color: #222;
+}
+.ai-judge-select {
+  flex: 0 1 auto;
+  padding: 9px 10px;
+  border: 1px solid #d2c5ae;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  color: #222;
+  max-width: 100%;
+}
+.ai-judge-card.theme-dark .ai-judge-input,
+.ai-judge-card.theme-dark .ai-judge-select {
+  background: #0b0f19;
+  border-color: #475569;
+  color: #f8fafc;
+}
+.ai-judge-meta {
+  font-size: 0.78rem;
+  color: #666;
+  margin: -4px 0 8px;
+}
+.ai-judge-card.theme-dark .ai-judge-meta {
+  color: #94a3b8;
+}
+.ai-judge-btn {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #8c2a2a;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ai-judge-btn:hover:not(:disabled) {
+  background: #6e2020;
+}
+.ai-judge-card.theme-dark .ai-judge-btn {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+.ai-judge-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ai-judge-status {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  background: #f5efe3;
+  color: #5a4626;
+  margin-top: 8px;
+}
+.ai-judge-card.theme-dark .ai-judge-status {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+.ai-judge-error {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  background: #fdecea;
+  border: 1px solid #e57373;
+  color: #b71c1c;
+  margin-top: 8px;
+}
+.ai-judge-card.theme-dark .ai-judge-error {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.ai-judge-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  align-self: center;
+  white-space: nowrap;
+}
+.ai-retry-alt {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ai-retry-alt:hover {
+  opacity: 0.85;
+}
+.ai-judge-verdict {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f7f2e7;
+  border: 1px solid #e2d6be;
+  margin: 12px 0;
+}
+.ai-judge-card.theme-dark .ai-judge-verdict {
+  background: #1e293b;
+  border-color: #334155;
+}
+.ai-tendency {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-right: 8px;
+  color: #fff;
+}
+.ai-tendency-good { background: #2e7d32; }
+.ai-tendency-mixed { background: #b45309; }
+.ai-tendency-bad { background: #b91c1c; }
+.ai-judge-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+@media (max-width: 720px) {
+  .ai-judge-cols {
+    grid-template-columns: 1fr;
+  }
+}
+.ai-panel {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+.ai-panel-good {
+  background: #f2f8f3;
+  border-color: #b7dfc0;
+}
+.ai-panel-bad {
+  background: #fdf3f2;
+  border-color: #ebc0bc;
+}
+.ai-judge-card.theme-dark .ai-panel-good {
+  background: rgba(22, 101, 52, 0.18);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+.ai-judge-card.theme-dark .ai-panel-bad {
+  background: rgba(153, 27, 27, 0.22);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+.ai-panel h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+.ai-panel-good h4 { color: #1b5e20; }
+.ai-panel-bad h4 { color: #991b1b; }
+.ai-judge-card.theme-dark .ai-panel-good h4 { color: #86efac; }
+.ai-judge-card.theme-dark .ai-panel-bad h4 { color: #fca5a5; }
+.ai-item {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+.ai-judge-card.theme-dark .ai-item {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+.ai-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.ai-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.ai-item-basis {
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 4px;
+}
+.ai-judge-card.theme-dark .ai-item-basis {
+  color: #cbd5e1;
+}
+.ai-item-text {
+  font-size: 0.9rem;
+}
+.ai-block {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: #f8f5ee;
+  border: 1px solid #e2d8c5;
+}
+.ai-judge-card.theme-dark .ai-block {
+  background: #131b29;
+  border-color: #334155;
+}
+.ai-block h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #1d3557;
+}
+.ai-judge-card.theme-dark .ai-block h4 {
+  color: #93c5fd;
+}
+.ai-block ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.ai-block li {
+  margin-bottom: 4px;
+  font-size: 0.91rem;
+}
+.ai-details {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.ai-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #5a4626;
+}
+.ai-judge-card.theme-dark .ai-details summary {
+  color: #cbd5e1;
+}
+.ai-limits {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #555;
+  border-top: 1px dashed #d5c8b0;
+  padding-top: 8px;
+}
+.ai-judge-card.theme-dark .ai-limits {
+  color: #94a3b8;
+  border-top-color: #334155;
+}

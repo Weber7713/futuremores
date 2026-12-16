@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuremore 命理占卜整合系統</title>
+  <meta name="description" content="整合八字命理、紫微斗數、周易三體合一解卦、全景心理診斷、西洋占星與線上求籤的靜態網頁系統。">
+  <meta property="og:title" content="Futuremore 命理占卜整合系統">
+  <meta property="og:description" content="整合八字命理、紫微斗數、周易三體合一解卦、全景心理診斷、西洋占星與線上求籤的靜態網頁系統。">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --card: #fdfbf7;
+      --primary: #8c2a2a;
+      --accent: #c89b51;
+      --text: #2b2b2b;
+      --muted: #666;
+      --border: #dcd3c1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Serif CJK TC", serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      align-self: flex-start;
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .card .path {
+      font-size: 0.8rem;
+      color: #8b6d3b;
+      font-family: monospace;
+    }
+    .legacy {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .legacy a {
+      color: var(--primary);
+      margin-right: 14px;
+      text-decoration: none;
+    }
+    .legacy a:hover {
+      text-decoration: underline;
+    }
+    .ai-config {
+      background: #f8f4ec;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .ai-config-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ai-config-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .ai-config-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .ai-config-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    .ai-config-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ai-config-row select {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .ai-config-status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #5a4626;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Futuremore 命理占卜整合系統</h1>
+      <div class="subtitle">請選擇要開啟的排盤或占卜模組</div>
+    </header>
+
+    <section class="ai-config" aria-label="預設 AI 判讀引擎設定">
+      <div class="ai-config-head">
+        <h2>預設 AI 判讀引擎設定</h2>
+        <span class="ai-config-note">設定後將自動套用至以下所有排盤與占卜模組</span>
+      </div>
+      <div class="ai-config-row">
+        <label for="homeProvider">AI 引擎：</label>
+        <select id="homeProvider">
+          <option value="gemini">Gemini（gemini-4-hydrogen）</option>
+          <option value="nvidia">NVIDIA NIM（上限 45 RPM）</option>
+        </select>
+        <label for="homeNimModel" id="homeNimLabel" style="display:none;">NVIDIA 模型：</label>
+        <select id="homeNimModel" style="display:none;">
+          <option value="qwen/qwen4-35b-a3b">Qwen4 35B-A3B（實測最穩・11秒・繁中結構化）</option>
+          <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">Nemotron 3.5 Super 120B（大型模型・約18秒）</option>
+          <option value="nvidia/nemotron-3.5-lightning-30b-a3b">Nemotron 3.5 Lightning 30B（輕量高速）</option>
+          <option value="moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro（深度推理・尖峰時段較易排隊）</option>
+        </select>
+      </div>
+      <div class="ai-config-status" id="homeAiStatus">正在讀取引擎可用狀態...</div>
+    </section>
+
+    <div class="grid">
+      <a class="card" href="./Z8/bazi_app/">
+        <div>
+          <h2>八字命理與紫微斗數專業排盤</h2>
+          <p>八字為主、紫微為輔，提供真太陽時校正、流年大運與綜合格局分析。</p>
+        </div>
+        <span class="path">/Z8/bazi_app/</span>
+      </a>
+
+      <a class="card" href="./ZiWeiDouShu/ziwei_app/">
+        <div>
+          <h2>紫微斗數線上排盤系統</h2>
+          <p>完整十二宮星曜亮度、四化、大限小限、流年流月流日與命盤解讀匯出。</p>
+        </div>
+        <span class="path">/ZiWeiDouShu/ziwei_app/</span>
+      </a>
+
+      <a class="card" href="./divination/">
+        <div>
+          <h2>周易・八字・紫微 三體合一解卦</h2>
+          <p>金錢卦起卦配合本命八字與紫微宮位進行三體交叉解析。</p>
+        </div>
+        <span class="path">/divination/</span>
+      </a>
+
+      <a class="card" href="./psychoanalysis/">
+        <div>
+          <h2>東西方命理與周易全景診斷</h2>
+          <p>結合動態時間軸、五大體系評比與諸葛預知術的多維度剖析系統。</p>
+        </div>
+        <span class="path">/psychoanalysis/</span>
+      </a>
+
+      <a class="card" href="./qiuqian/">
+        <div>
+          <h2>線上求籤系統</h2>
+          <p>誠心稟告、擲筊請示、搖晃籤筒抽籤與關帝/奉天宮籤詩解籤。</p>
+        </div>
+        <span class="path">/qiuqian/</span>
+      </a>
+
+      <a class="card" href="./start/">
+        <div>
+          <h2>專屬深度全星盤與運勢解析</h2>
+          <p>西洋占星本命星盤計算、相位與運勢分頁深度解析。</p>
+        </div>
+        <span class="path">/start/</span>
+      </a>
+    </div>
+
+    <div class="legacy">
+      單頁整合版入口：
+      <a href="./Z8/">Z8 單頁版</a>
+      <a href="./Ziwei/">紫微單頁版</a>
+      <a href="./app/">八字 App 單頁版</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY_PROVIDER = 'futuremore.ai.provider';
+      var KEY_MODEL = 'futuremore.ai.nimModel';
+      var pSel = document.getElementById('homeProvider');
+      var mSel = document.getElementById('homeNimModel');
+      var mLbl = document.getElementById('homeNimLabel');
+      var statusEl = document.getElementById('homeAiStatus');
+      var providerInfo = null;
+
+      function getSaved(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function setSaved(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      function renderStatus() {
+        var isNim = pSel.value === 'nvidia';
+        mSel.style.display = isNim ? 'inline-block' : 'none';
+        mLbl.style.display = isNim ? 'inline-block' : 'none';
+
+        var chosen = isNim
+          ? '已儲存預設引擎：NVIDIA NIM（模型：' + mSel.value + '，上限 45 RPM）'
+          : '已儲存預設引擎：Gemini（模型：gemini-4-hydrogen）';
+
+        if (!providerInfo) {
+          statusEl.textContent = chosen;
+          return;
+        }
+        var gState = providerInfo.gemini && providerInfo.gemini.configured ? 'Gemini 已連線' : 'Gemini 未設定金鑰';
+        var nState = providerInfo.nvidia && providerInfo.nvidia.configured
+          ? 'NVIDIA NIM 已連線（本分鐘剩餘 ' + providerInfo.nvidia.remainingRpm + '/' + providerInfo.nvidia.rpmLimit + ' 次）'
+          : 'NVIDIA NIM 尚未於 Secrets 設定 NVIDIA_NIM_API_KEY';
+        statusEl.textContent = chosen + ' ｜ ' + gState + ' ・ ' + nState;
+      }
+
+      var savedP = getSaved(KEY_PROVIDER);
+      if (savedP === 'nvidia' || savedP === 'gemini') pSel.value = savedP;
+
+      var savedM = getSaved(KEY_MODEL);
+      if (savedM && Array.from(mSel.options).some(function (o) { return o.value === savedM; })) {
+        mSel.value = savedM;
+      }
+
+      pSel.addEventListener('change', function () {
+        setSaved(KEY_PROVIDER, pSel.value);
+        renderStatus();
+      });
+      mSel.addEventListener('change', function () {
+        setSaved(KEY_MODEL, mSel.value);
+        renderStatus();
+      });
+
+      renderStatus();
+
+      fetch('/api/providers')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (info) {
+          if (!info) return;
+          providerInfo = info;
+          if (info.nvidia && Array.isArray(info.nvidia.models) && info.nvidia.models.length) {
+            var prev = mSel.value;
+            mSel.innerHTML = '';
+            info.nvidia.models.forEach(function (m) {
+              var opt = document.createElement('option');
+              opt.value = m.id;
+              opt.textContent = m.label;
+              mSel.appendChild(opt);
+            });
+            if (Array.from(mSel.options).some(function (o) { return o.value === prev; })) {
+              mSel.value = prev;
+            }
+          }
+          if (!savedP && info.nvidia && info.nvidia.configured && !(info.gemini && info.gemini.configured)) {
+            pSel.value = 'nvidia';
+          }
+          renderStatus();
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
